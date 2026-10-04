@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>EDM</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1620px;overflow:hidden;font-family:"Noto Sans TC",sans-serif;
+  background:#f6f1e8;color:#241f1a;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Noto Serif TC",serif}
+.sheet{position:relative;width:1080px;height:1620px;display:flex;flex-direction:column;background:
+  radial-gradient(1200px 500px at 50% -10%, #fffdf9 0%, #f6f1e8 60%);overflow:hidden}
+.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
+
+/* art */
+.art{position:relative;height:474px;flex:none;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:230px;
+  background:linear-gradient(180deg,rgba(246,241,232,0),rgba(246,241,232,.55) 30%,rgba(246,241,232,.94) 62%,#f6f1e8 84%)}
+.badge{position:absolute;top:34px;left:44px;z-index:3;background:#9b5b3f;color:#fff;
+  font-weight:900;font-size:24px;letter-spacing:.14em;padding:11px 26px;border-radius:999px;
+  box-shadow:0 12px 28px rgba(89,45,28,.3)}
+.venue{position:absolute;top:34px;right:44px;z-index:3;background:rgba(255,253,249,.92);
+  border:2px solid #b9956b;color:#6b5134;font-weight:900;font-size:22px;letter-spacing:.1em;
+  padding:10px 24px;border-radius:999px}
+
+/* head */
+.head{position:relative;z-index:4;flex:none;margin-top:-86px;padding:0 60px;text-align:center}
+.kick{font-weight:900;font-size:27px;letter-spacing:.3em;color:#b9956b;margin-bottom:14px}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:118px;line-height:1.08;letter-spacing:-.02em}
+h1 .ac{color:#9b5b3f;position:relative;display:inline-block}
+h1 .ac::after{content:"";position:absolute;left:-4px;right:-4px;bottom:16px;height:26px;
+  background:rgba(200,132,91,.26);border-radius:5px;z-index:-1}
+.sub{margin-top:18px;font-size:33px;font-weight:700;color:#5b5148;line-height:1.6}
+.sub b{color:#241f1a;font-weight:900}
+
+/* new chip */
+.newrow{display:flex;flex:none;justify-content:center;gap:13px;margin-top:26px;flex-wrap:wrap;padding:0 60px}
+.chip{background:#fffdf9;border:2px solid #dfcfbb;border-radius:999px;padding:12px 26px;
+  font-size:26px;font-weight:900;color:#5b5148}
+.chip.hot{background:#2f3a35;border-color:#2f3a35;color:#fff}
+.chip.hot em{font-style:normal;color:#c8845b;font-weight:900}
+
+/* info */
+.info{flex:none;margin:26px 60px 0;background:#fffdf9;border:3px solid #dfcfbb;border-radius:34px;padding:28px 42px}
+.row{display:flex;align-items:center;gap:22px;padding:15px 0}
+.row+.row{border-top:2px dashed #e6d9c4}
+.ic{flex:none;width:62px;height:62px;border-radius:18px;background:rgba(200,132,91,.14);
+  display:flex;align-items:center;justify-content:center;color:#9b5b3f}
+.lab{flex:none;width:96px;font-size:23px;font-weight:900;color:#b9956b;letter-spacing:.12em}
+.val{font-family:"Noto Serif TC",serif;font-weight:900;font-size:40px;color:#241f1a;line-height:1.25}
+.val small{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:22px;color:#7a6d60;margin-top:4px;letter-spacing:0}
+.val .free{color:#9b5b3f}
+
+/* cta */
+.cta{flex:none;margin:26px 60px 0;display:flex;align-items:center;gap:28px;
+  background:#241f1a;border-radius:30px;padding:24px 36px;box-shadow:0 20px 44px rgba(36,31,26,.24)}
+.cta .qr{flex:none;width:156px;height:156px;background:#fffdf9;border-radius:18px;padding:10px}
+.cta .qr img{width:100%;height:100%;display:block}
+.cta .txt{color:#fff;flex:1}
+.cta .txt .big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:52px;line-height:1.15}
+.cta .txt .big em{font-style:normal;color:#c8845b}
+.cta .txt .small{font-size:24px;color:#b9ac99;margin-top:10px;line-height:1.5}
+.cta .txt .phone{margin-top:12px;display:inline-block;background:#c8845b;color:#241a14;
+  font-weight:900;font-size:30px;padding:8px 22px;border-radius:999px}
+
+/* foot */
+.foot{margin:auto 60px 34px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.foot .brand{font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;color:#241f1a}
+.foot .brand small{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:19px;color:#8d8073;letter-spacing:.06em;margin-top:5px}
+.foot .kr{text-align:right;font-size:19px;color:#8d8073;line-height:1.7;max-width:430px}
+.foot .kr b{color:#5b5148}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="art">
+    <span class="badge">第 5 場 · 返場加開</span>
+    <span class="venue">台南 · KR養生廚房</span>
+    <img src="hero-art.jpg" alt="">
+  </div>
+
+  <div class="head">
+    <p class="kick">零基礎學 AI · 起步比較快</p>
+    <h1>用<span class="ac">手機</span>就能玩 AI</h1>
+    <p class="sub">不用電腦、不用寫程式、不用懂技術<br><b>帶一支手機來，當天就做出你自己的東西</b></p>
+  </div>
+
+  <div class="newrow">
+    <span class="chip">現場做網頁</span>
+    <span class="chip hot"><em>NEW</em>　SUNO 做音樂</span>
+    <span class="chip">NotebookLM</span>
+    <span class="chip">AI 出圖</span>
+  </div>
+
+  <div class="info">
+    <div class="row">
+      <span class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span class="lab">時間</span>
+      <span class="val">11/7（六）14:00–16:30<small>13:40 開放入場，建議提早到</small></span>
+    </div>
+    <div class="row">
+      <span class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <span class="lab">地點</span>
+      <span class="val">KR 養生廚房<small>台南市東區崇明十一街31巷5號</small></span>
+    </div>
+    <div class="row">
+      <span class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7M2 8h20v4H2zM12 8V5M12 8c-2.5 0-4-1-4-2.2S9.5 3 12 8zM12 8c2.5 0 4-1 4-2.2S14.5 3 12 8z"/></svg></span>
+      <span class="lab">費用</span>
+      <span class="val"><span class="free">免費入場</span>，座位有限<small>公益講座，額滿為止，請務必先報名</small></span>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div class="qr"><img src="qr.png" alt=""></div>
+    <div class="txt">
+      <p class="big">掃碼<em>立即報名</em></p>
+      <p class="small">或加入大樹教練官方 LINE 報名 · 報名專線</p>
+      <span class="phone">0988-585-279</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="brand">講師：大樹教練<small>大樹小講．無話不談 ｜ 27年培訓資歷 · 6000+場演講</small></div>
+    <div class="kr">場地由 <b>KR 養生廚房</b> 友情提供<br>歡迎點一杯特製咖啡或紅茶支持店家<br>本餐廳另有無菜單料理</div>
+  </div>
+
+</div>
+</body>
+</html>

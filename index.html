@@ -183,6 +183,14 @@ h2.h{font-family:var(--serif);font-weight:900;font-size:clamp(29px,4.4vw,46px);l
   padding:18px 22px;font-size:15.5px;color:#ddd2c0}
 .kr b{color:#fff}
 
+/* ---------- 上一場成果 ---------- */
+.last-grid{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:30px;margin-top:30px;align-items:start}
+@media(max-width:820px){.last-grid{grid-template-columns:1fr}}
+.last-card{background:var(--paper-hi);border:1px solid var(--soft);border-radius:16px;padding:14px}
+.last-card video{width:100%;aspect-ratio:404/720;background:#000;border-radius:10px;display:block}
+.last-card img{width:100%;height:auto;border-radius:10px;display:block}
+.last-card p{margin:10px 4px 2px;font-weight:800}
+
 /* ---------- edm ---------- */
 .edm{background:var(--paper-deep);border-top:1px solid var(--soft);border-bottom:1px solid var(--soft)}
 .edm-grid{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:44px;align-items:center}
@@ -376,6 +384,26 @@ footer .fnav span{color:#5f574d}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- LAST EVENT -->
+<section class="sec lastshow" id="lastshow">
+  <div class="wrap">
+    <p class="kicker">上一場的成果</p>
+    <h2 class="h">10/3 那場，<br>留下了這些。</h2>
+    <p class="sub">10/3 現場的演講內容，整理成一支影片和一張圖解；當天的完整網頁也在這裡。</p>
+    <div class="last-grid">
+      <div class="last-card">
+        <video controls preload="metadata" playsinline src="last-event-video.mp4"></video>
+        <p>大語言模型如何梳理混亂的口語思緒</p>
+      </div>
+      <div class="last-card">
+        <a href="last-event-image.webp" target="_blank" rel="noopener"><img src="last-event-image.webp" alt="用口語驅動 AI 創作（圖解）" loading="lazy"></a>
+        <p>用口語驅動 AI 創作</p>
+      </div>
+    </div>
+    <div class="edm-actions"><a class="btn btn-primary" href="https://event.bymyway.com/curated/kr1003/" target="_blank" rel="noopener">看 10/3 當天完整網頁 →</a></div>
   </div>
 </section>
 
